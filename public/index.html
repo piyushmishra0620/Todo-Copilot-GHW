@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f5">
+    <title>Daylist — a little more focus</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Daylist home">
+          <span class="brand-mark" aria-hidden="true">d</span>
+          <span>daylist</span>
+        </a>
+        <span class="topbar-note"><span class="status-dot"></span> Your day, in good order</span>
+      </header>
+
+      <section class="workspace" aria-labelledby="page-title">
+        <div class="intro">
+          <p class="eyebrow">A FRESH START</p>
+          <h1 id="page-title">Make room for<br><span>what matters.</span></h1>
+          <p class="intro-copy">A clear list is a kind place to begin.</p>
+        </div>
+
+        <section class="todo-card" aria-label="Your tasks">
+          <form id="todo-form" class="composer">
+            <label class="sr-only" for="todo-input">Add a task</label>
+            <span class="composer-plus" aria-hidden="true">+</span>
+            <input id="todo-input" name="title" type="text" maxlength="200" placeholder="What would you like to get done?" autocomplete="off" required>
+            <button type="submit">Add task <span aria-hidden="true">↗</span></button>
+          </form>
+
+          <div class="list-heading">
+            <div>
+              <h2>Your list</h2>
+              <p id="task-summary" aria-live="polite">Loading your tasks…</p>
+            </div>
+            <div class="filters" role="group" aria-label="Filter tasks">
+              <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+              <button class="filter-button" type="button" data-filter="active" aria-pressed="false">To do</button>
+              <button class="filter-button" type="button" data-filter="completed" aria-pressed="false">Done</button>
+            </div>
+          </div>
+
+          <p id="error-message" class="error-message" role="alert" hidden></p>
+          <ul id="todo-list" class="todo-list" aria-live="polite"></ul>
+          <div id="empty-state" class="empty-state" hidden>
+            <span class="empty-icon" aria-hidden="true">✳</span>
+            <p id="empty-title">A little space to breathe.</p>
+            <span id="empty-copy">Add a task above to get started.</span>
+          </div>
+
+          <footer class="card-footer">
+            <span id="footer-count">0 tasks</span>
+            <span>One thing at a time <span aria-hidden="true">♡</span></span>
+          </footer>
+        </section>
+
+        <p class="page-note">Small steps still move you forward.</p>
+      </section>
+    </main>
+  </body>
+</html>
